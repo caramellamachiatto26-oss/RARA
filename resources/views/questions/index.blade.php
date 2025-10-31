@@ -1,33 +1,33 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title> Questionnaire</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Questionnaire</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 </head>
-<body class="container py-5">
-    <h2 class="mb-4">Questionnaire</h2>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Questionnaire</h2>
 
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
+    @if (session('success'))
+        <div class="alert alert-success text-center">
+            {{ session('success') }}
+        </div>
     @endif
 
-    <form action="{{ route('questions.submit') }}" method="POST">
+    <form method="POST" action="{{ route('questionnaire.store') }}">
         @csrf
-        <div class="mb-3">
-            <label for="user_name" class="form-label">Full Name:</label>
-            <input type="text" name="user_name" id="user_name" class="form-control" required>
-        </div>
 
-        @foreach($questions as $question)
+        @foreach ($questions as $question)
             <div class="mb-3">
-                <label class="form-label">
-                    {{ $question->question ?? $question->text }}
-                </label>
-                <input type="text" name="answers[{{ $question->id }}]" class="form-control" required>
+                <label class="form-label fw-bold">{{ $question->question_text }}</label>
+                <input type="text" name="answers[{{ $question->id }}]" class="form-control" placeholder="Type your answer here">
             </div>
         @endforeach
 
-        <button type="submit" class="btn btn-primary">Submit Answers</button>
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
     </form>
+</div>
 </body>
 </html>

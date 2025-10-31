@@ -2,17 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Question extends Model
 {
-    public function up(): void
-    {
-        Schema::create('questions', function (Blueprint $table) {
-            $table->id();
-            $table->string('text');
-            $table->timestamps();
-        });
-    }
+    use HasFactory;
 
+    protected $fillable = ['question_text'];
+
+    public function answers()
+    {
+        return $this->hasMany(Answer::class);
+    }
 }

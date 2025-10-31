@@ -9,11 +9,7 @@ class Answer extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'question_id',
-        'user_name',
-        'answer_text',
-    ];
+    protected $fillable = ['question_id', 'answer_text'];
 
     public function question()
     {

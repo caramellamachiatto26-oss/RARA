@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\QuestionnaireController;
+use App\Http\Controllers\QuestionController;
 
-Route::get('/', [QuestionnaireController::class, 'index']);
-Route::post('/submit', [QuestionnaireController::class, 'store'])->name('questions.submit');
-Route::get('/responses', [QuestionnaireController::class, 'responses'])->name('responses');
+Route::get('/questionnaire', [QuestionController::class, 'index'])->name('questionnaire.index');
+Route::post('/questionnaire', [QuestionController::class, 'store'])->name('questionnaire.store');
+
